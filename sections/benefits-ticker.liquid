@@ -15,52 +15,52 @@
 {%- if section.blocks.size > 0 -%}
   <div class="mb-ticker" role="region" aria-label="{{ section.settings.accessibility_label | default: 'Store benefits' | escape }}">
     <div class="mb-ticker__track">
-      {%- for i in (1..2) -%}
-        <div class="mb-ticker__group" {% if i == 2 %}aria-hidden="true"{% endif %}>
-          {%- for block in section.blocks -%}
-            <span class="mb-ticker__item" {{ block.shopify_attributes }}>
-              {%- case block.settings.icon -%}
-                {%- when 'shield' -%}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12l1.8 1.8L15 10"/>
-                  </svg>
-                {%- when 'tag' -%}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9h6v6l-9 9-6-6z"/>
-                    <circle cx="16.5" cy="7.5" r="1.2" fill="currentColor"/>
-                  </svg>
-                {%- when 'users' -%}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <circle cx="9" cy="8" r="3"/>
-                    <path stroke-linecap="round" d="M3.5 19c.8-3 2.9-4.5 5.5-4.5S13.7 16 14.5 19"/>
-                    <circle cx="17" cy="9" r="2.5"/>
-                    <path stroke-linecap="round" d="M15.5 14.5c2 .4 3.5 1.7 4 4.5"/>
-                  </svg>
-                {%- when 'percent' -%}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <circle cx="8" cy="8" r="2.2"/>
-                    <circle cx="16" cy="16" r="2.2"/>
-                    <path stroke-linecap="round" d="M7 17L17 7"/>
-                  </svg>
-                {%- when 'clock' -%}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <circle cx="12" cy="12" r="8"/>
-                    <path stroke-linecap="round" d="M12 8v4.5L15 15"/>
-                  </svg>
-                {%- else -%}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <circle cx="12" cy="12" r="8"/>
-                    <path stroke-linecap="round" d="M12 8v4l3 2"/>
-                  </svg>
-              {%- endcase -%}
-              <span>{{ block.settings.text | escape }}</span>
-            </span>
-            {%- unless forloop.last -%}
+      {%- comment -%} Two identical halves = seamless infinite loop via translateX(-50%) {%- endcomment -%}
+      {%- for copy in (1..2) -%}
+        <div class="mb-ticker__group" {% if copy == 2 %}aria-hidden="true"{% endif %}>
+          {%- for repeat in (1..3) -%}
+            {%- for block in section.blocks -%}
+              <span class="mb-ticker__item"{% if copy == 1 and repeat == 1 %} {{ block.shopify_attributes }}{% endif %}>
+                {%- case block.settings.icon -%}
+                  {%- when 'shield' -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12l1.8 1.8L15 10"/>
+                    </svg>
+                  {%- when 'tag' -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9h6v6l-9 9-6-6z"/>
+                      <circle cx="16.5" cy="7.5" r="1.2" fill="currentColor"/>
+                    </svg>
+                  {%- when 'users' -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <circle cx="9" cy="8" r="3"/>
+                      <path stroke-linecap="round" d="M3.5 19c.8-3 2.9-4.5 5.5-4.5S13.7 16 14.5 19"/>
+                      <circle cx="17" cy="9" r="2.5"/>
+                      <path stroke-linecap="round" d="M15.5 14.5c2 .4 3.5 1.7 4 4.5"/>
+                    </svg>
+                  {%- when 'percent' -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <circle cx="8" cy="8" r="2.2"/>
+                      <circle cx="16" cy="16" r="2.2"/>
+                      <path stroke-linecap="round" d="M7 17L17 7"/>
+                    </svg>
+                  {%- when 'clock' -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8"/>
+                      <path stroke-linecap="round" d="M12 8v4.5L15 15"/>
+                    </svg>
+                  {%- else -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8"/>
+                      <path stroke-linecap="round" d="M12 8v4l3 2"/>
+                    </svg>
+                {%- endcase -%}
+                <span>{{ block.settings.text | escape }}</span>
+              </span>
               <span class="mb-ticker__sep" aria-hidden="true">·</span>
-            {%- endunless -%}
+            {%- endfor -%}
           {%- endfor -%}
-          <span class="mb-ticker__sep" aria-hidden="true">·</span>
         </div>
       {%- endfor -%}
     </div>
