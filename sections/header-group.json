@@ -1,0 +1,81 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "show_announcement": true,
+        "heading": "HOLIDAY SALE",
+        "subheading": "Shop Now and Get Up To 70% Off",
+        "link": "",
+        "show_timer": true,
+        "end_datetime": "2026-12-31 23:59",
+        "label_hours": "Hrs",
+        "label_minutes": "Mins",
+        "label_seconds": "Secs",
+        "background_color": "#b57a54",
+        "text_color": "#ffffff"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_position": "middle-center",
+        "mobile_logo_position": "center",
+        "menu": "main-menu",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "always",
+        "show_line_separator": true,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": true,
+        "enable_language_selector": false,
+        "enable_customer_avatar": true,
+        "margin_bottom": 0,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "benefits-ticker": {
+      "type": "benefits-ticker",
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "text": "90-Day Money-Back Guarantee"
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "tag",
+            "text": "Subscribe & Save"
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "users",
+            "text": "Buy 2 Get 1 Free"
+          }
+        },
+        "benefit-4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "percent",
+            "text": "Up To 70% Off"
+          }
+        }
+      },
+      "block_order": ["benefit-1", "benefit-2", "benefit-3", "benefit-4"],
+      "settings": {
+        "background_color": "#b57a54",
+        "text_color": "#ffffff",
+        "accessibility_label": "Store benefits"
+      }
+    }
+  },
+  "order": ["announcement-bar", "header", "benefits-ticker"]
+}

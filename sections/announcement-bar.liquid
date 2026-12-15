@@ -1,0 +1,189 @@
+{{ 'metabolae-header.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign announce_bg = section.settings.background_color | default: '#b57a54'
+  assign announce_text = section.settings.text_color | default: '#ffffff'
+  assign end_at = section.settings.end_datetime
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .mb-announce {
+    background: {{ announce_bg }};
+    color: {{ announce_text }};
+  }
+{%- endstyle -%}
+
+{%- if section.settings.show_announcement -%}
+  <div
+    class="mb-announce"
+    role="region"
+    aria-label="{{ 'sections.header.announcement' | t }}"
+  >
+    <div class="mb-announce__inner">
+      <div class="mb-announce__copy">
+        {%- if section.settings.link != blank -%}
+          <a class="mb-announce__link" href="{{ section.settings.link }}">
+        {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <p class="mb-announce__title">{{ section.settings.heading | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.subheading != blank -%}
+            <p class="mb-announce__subtitle">{{ section.settings.subheading | escape }}</p>
+          {%- endif -%}
+        {%- if section.settings.link != blank -%}
+          </a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_timer -%}
+        <div
+          class="mb-announce__timer"
+          data-mb-countdown
+          {% if end_at != blank %}data-end="{{ end_at | date: '%Y-%m-%dT%H:%M:%S' }}"{% endif %}
+          aria-live="polite"
+        >
+          <div class="mb-announce__unit">
+            <span class="mb-announce__value" data-hours>00</span>
+            <span class="mb-announce__label">{{ section.settings.label_hours | default: 'Hrs' | escape }}</span>
+          </div>
+          <div class="mb-announce__unit">
+            <span class="mb-announce__value" data-minutes>00</span>
+            <span class="mb-announce__label">{{ section.settings.label_minutes | default: 'Mins' | escape }}</span>
+          </div>
+          <div class="mb-announce__unit">
+            <span class="mb-announce__value" data-seconds>00</span>
+            <span class="mb-announce__label">{{ section.settings.label_seconds | default: 'Secs' | escape }}</span>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{%- if section.settings.show_timer -%}
+  <script>
+    (function () {
+      var root = document.querySelector('#shopify-section-{{ section.id }} [data-mb-countdown]');
+      if (!root) return;
+
+      function pad(n) {
+        return String(Math.max(0, n)).padStart(2, '0');
+      }
+
+      function endMs() {
+        var raw = root.getAttribute('data-end');
+        if (raw) {
+          var parsed = Date.parse(raw);
+          if (!isNaN(parsed)) return parsed;
+        }
+        // Fallback: end of current day (keeps a live timer if no date is set)
+        var d = new Date();
+        d.setHours(23, 59, 59, 999);
+        return d.getTime();
+      }
+
+      var hoursEl = root.querySelector('[data-hours]');
+      var minsEl = root.querySelector('[data-minutes]');
+      var secsEl = root.querySelector('[data-seconds]');
+      var target = endMs();
+
+      function tick() {
+        var diff = Math.max(0, target - Date.now());
+        var totalSec = Math.floor(diff / 1000);
+        var hrs = Math.floor(totalSec / 3600);
+        var mins = Math.floor((totalSec % 3600) / 60);
+        var secs = totalSec % 60;
+        hoursEl.textContent = pad(hrs);
+        minsEl.textContent = pad(mins);
+        secsEl.textContent = pad(secs);
+        if (diff <= 0) clearInterval(timer);
+      }
+
+      tick();
+      var timer = setInterval(tick, 1000);
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "announcement-bar-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "HOLIDAY SALE"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Shop Now and Get Up To 70% Off"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_timer",
+      "label": "Show countdown timer",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "end_datetime",
+      "label": "Timer end (YYYY-MM-DD HH:MM)",
+      "info": "Example: 2026-12-25 23:59. If empty, counts down to end of today.",
+      "default": "2026-12-31 23:59"
+    },
+    {
+      "type": "text",
+      "id": "label_hours",
+      "label": "Hours label",
+      "default": "Hrs"
+    },
+    {
+      "type": "text",
+      "id": "label_minutes",
+      "label": "Minutes label",
+      "default": "Mins"
+    },
+    {
+      "type": "text",
+      "id": "label_seconds",
+      "label": "Seconds label",
+      "default": "Secs"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#b57a54"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar"
+    }
+  ]
+}
+{% endschema %}
